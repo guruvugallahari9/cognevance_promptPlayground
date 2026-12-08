@@ -1,0 +1,26 @@
+{
+  "id": "zero-shot",
+  "name": "Zero-Shot Prompting",
+  "shortName": "Zero-Shot",
+  "definition": "Issuing a direct task instruction to the language model without supplying any prior input-output examples.",
+  "howItWorks": "The model relies entirely on its pre-trained knowledge and instruction-following capabilities to interpret the prompt, infer formatting expectations, and produce an answer in a single pass.",
+  "examplePrompt": "Classify the sentiment of this product review as Positive, Neutral, or Negative and explain why in one sentence:\n\nReview: 'The build quality feels solid, though initial setup took longer than expected.'",
+  "systemInstruction": "You are a precise text classifier. Follow instructions directly and stay concise.",
+  "examples": [],
+  "useCases": [
+    "Quick summarization and general Q&A",
+    "Straightforward language translation",
+    "High-level brainstorming and ideation",
+    "Rapid baseline benchmarking before adding examples"
+  ],
+  "advantages": [
+    "Lowest token overhead and fastest prompt authoring",
+    "Simple to maintain and iterate upon",
+    "Effective baseline on modern instruction-tuned Gemini models"
+  ],
+  "limitations": [
+    "Higher output format variability on strict schemas",
+    "May miss domain-specific edge cases or house style",
+    "Less predictable tone compared to example-guided prompts"
+  ]
+}

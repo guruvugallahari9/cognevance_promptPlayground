@@ -1,0 +1,25 @@
+{
+  "id": "step-by-step",
+  "name": "Chain-of-Thought-Inspired Prompting",
+  "shortName": "Step-by-Step",
+  "definition": "Structuring a complex task so the model decomposes it into explicit, concise stages—such as assumptions, intermediate calculations, and a final verified summary—without attempting to expose private hidden model reasoning.",
+  "howItWorks": "Asking for a transparent, user-facing breakdown (e.g., Problem Scope -> Key Assumptions -> Calculation Steps -> Final Conclusion) reduces skipped constraints on multi-step analytical, coding, and mathematical tasks.",
+  "examplePrompt": "An API allows 60 requests per minute per IP address. Our prompt comparison lab runs 5 prompt techniques concurrently per comparison experiment. How many full 5-technique comparisons can one user run per minute, and what batching delay would keep usage under 70% of the rate limit? Show key assumptions, calculation steps, and a concise final answer.",
+  "systemInstruction": "Break complex problems into concise, transparent user-facing steps: Assumptions, Analysis/Calculations, and Final Answer. Keep explanations clear and verifiable.",
+  "examples": [],
+  "useCases": [
+    "Capacity planning, math, and latency budget calculations",
+    "Multi-step code debugging and SQL query planning",
+    "Academic problem walkthroughs and trade-off analysis"
+  ],
+  "advantages": [
+    "Reduces logical leaps on multi-constraint problems",
+    "Makes assumptions visible so humans can audit the answer",
+    "Helpful for educational and debugging workflows"
+  ],
+  "limitations": [
+    "Increases output token usage and response latency",
+    "Verbose breakdowns can still contain errors if initial assumptions are wrong",
+    "Not necessary for simple lookups or single-line classifications"
+  ]
+}

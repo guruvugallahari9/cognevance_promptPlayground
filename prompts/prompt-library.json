@@ -1,0 +1,345 @@
+[
+  {
+    "id": "sum-01",
+    "title": "Article Summarization",
+    "category": "Summarization",
+    "description": "Distill a long-form news or technical article into an executive paragraph plus key takeaways.",
+    "technique": "zero-shot",
+    "systemInstruction": "You are a concise technical editor. Summarize accurately without adding claims that are not present in the source text.",
+    "promptText": "Summarize the following article in one 3-sentence executive summary followed by 3 key takeaways.\n\nArticle:\n{{article_text}}",
+    "inputVariables": [
+      "article_text"
+    ],
+    "exampleInput": "Recent advances in grid-scale iron-air batteries have demonstrated multi-day energy storage at a fraction of lithium-ion costs. Unlike lithium cells optimized for rapid discharge in electric vehicles, iron-air systems use reversible rusting cycles to store electricity for up to 100 hours, making them well suited for balancing seasonal wind and solar intermittency. Utilities in Minnesota and West Virginia have initiated pilot deployments on retired coal plant sites to reuse existing transmission interconnections.",
+    "expectedOutputCharacteristics": "One 3-sentence executive paragraph followed by 3 concise factual bullet points with no hallucinated statistics.",
+    "recommendedTemperature": 0.3,
+    "maxOutputTokens": 512,
+    "testStatus": "Passed"
+  },
+  {
+    "id": "sum-02",
+    "title": "Meeting Notes Summarization",
+    "category": "Summarization",
+    "description": "Transform raw meeting transcripts into structured decisions, action items, owners, and open risks.",
+    "technique": "role-based",
+    "systemInstruction": "You are a Senior Engineering Program Manager. Extract concrete decisions, owners, deadlines, and open blockers from meeting notes. If an owner or deadline is unspecified, explicitly write 'Unassigned' or 'TBD'.",
+    "promptText": "Organize the following meeting notes into four sections: Summary, Decisions Made, Action Items (with Owner and Due Date), and Open Questions.\n\nNotes:\n{{meeting_notes}}",
+    "inputVariables": [
+      "meeting_notes"
+    ],
+    "exampleInput": "Sprint sync with Asha, Vikram, and Priya. Decided to postpone the v2 search index migration until after Friday's release freeze. Vikram will finish the rate-limiter benchmarks by Wednesday EOD. Priya flagged that staging TLS certificates expire in 9 days and volunteered to rotate them tomorrow. Need confirmation from Legal on log retention duration before turning on audit exports.",
+    "expectedOutputCharacteristics": "Structured markdown headings separating decisions, assigned action items with due dates, and unresolved blockers.",
+    "recommendedTemperature": 0.2,
+    "maxOutputTokens": 600,
+    "testStatus": "Passed"
+  },
+  {
+    "id": "sum-03",
+    "title": "Academic Text Summarization",
+    "category": "Summarization",
+    "description": "Condense an academic abstract or research excerpt into objective, methodology, findings, and limitations.",
+    "technique": "step-by-step",
+    "systemInstruction": "You are an academic research reviewer. Maintain scholarly precision and clearly distinguish stated findings from methodological limitations.",
+    "promptText": "Analyze the following academic passage step by step by identifying: (1) Research Objective, (2) Methodology, (3) Primary Findings, and (4) Stated Limitations or Caveats. Keep each section concise.\n\nPassage:\n{{academic_text}}",
+    "inputVariables": [
+      "academic_text"
+    ],
+    "exampleInput": "We evaluated retrieval-augmented generation (RAG) across 1,200 domain-specific legal queries using hybrid BM25 and dense vector indexing. Hybrid retrieval improved citation recall by 18.4% over dense-only search, reducing unsupported claims by 31%. However, evaluation was restricted to English-language appellate opinions published between 2015 and 2024, and latency increased by 140ms per query due to reranking.",
+    "expectedOutputCharacteristics": "Four clearly labeled sections preserving exact metrics and noting scope limitations.",
+    "recommendedTemperature": 0.2,
+    "maxOutputTokens": 650,
+    "testStatus": "Passed"
+  },
+  {
+    "id": "sum-04",
+    "title": "Business Report Summarization",
+    "category": "Summarization",
+    "description": "Produce an executive brief highlighting revenue drivers, operational risks, and strategic priorities.",
+    "technique": "role-based",
+    "systemInstruction": "You are a Financial Strategy Analyst briefing an executive leadership team. Emphasize verifiable metrics, trends, and risk factors using neutral business prose.",
+    "promptText": "Create an executive summary of this quarterly business report with sections for Performance Highlights, Risk Factors, and Recommended Next Steps.\n\nReport:\n{{business_report}}",
+    "inputVariables": [
+      "business_report"
+    ],
+    "exampleInput": "Q3 recurring software revenue reached $4.2M, up 14% quarter-over-quarter, driven by 22 mid-market enterprise expansions. Gross margin declined from 78% to 74% due to higher cloud inference workloads during peak onboarding. Customer churn remained steady at 1.8%, though support ticket response times rose by 25% in APAC regions.",
+    "expectedOutputCharacteristics": "Executive-ready brief capturing financial growth, margin pressure, and regional support risk.",
+    "recommendedTemperature": 0.3,
+    "maxOutputTokens": 600,
+    "testStatus": "Passed"
+  },
+  {
+    "id": "sum-05",
+    "title": "Bullet-Point Summarization",
+    "category": "Summarization",
+    "description": "Convert dense technical or policy paragraphs into crisp, scannable bullet points under a strict word limit.",
+    "technique": "one-shot",
+    "systemInstruction": "You condense text into exactly 5 high-signal bullet points. Each bullet must be under 20 words and begin with a strong topic phrase.",
+    "promptText": "Example Input:\nContainer orchestration automates deployment, scaling, and networking of microservices across server clusters while recovering failed nodes automatically.\n\nExample Output:\n- Automated deployment: Rolls out containerized services consistently across cluster hosts.\n- Dynamic scaling: Adjusts replica counts to match changing workload demand.\n- Service networking: Routes internal traffic and load-balances requests reliably.\n- Self-healing nodes: Restarts or reschedules unhealthy containers automatically.\n- Cluster abstraction: Simplifies multi-server infrastructure management for engineering teams.\n\nNow summarize the following text into exactly 5 concise bullet points:\n{{source_text}}",
+    "inputVariables": [
+      "source_text"
+    ],
+    "exampleInput": "Progressive Web Applications combine standard web technologies with service workers and manifest metadata to deliver offline caching, fast repeat loads, and installable home-screen experiences across mobile and desktop browsers without requiring separate platform store binaries. Developers still need to manage cache invalidation carefully and respect browser storage quotas.",
+    "expectedOutputCharacteristics": "Exactly 5 scannable bullets matching the one-shot topic-phrase format and under 20 words each.",
+    "recommendedTemperature": 0.3,
+    "maxOutputTokens": 400,
+    "testStatus": "Passed"
+  },
+  {
+    "id": "trn-01",
+    "title": "English to Telugu Translation",
+    "category": "Translation",
+    "description": "Translate English text into natural, grammatically accurate Telugu with optional transliteration.",
+    "technique": "zero-shot",
+    "systemInstruction": "You are a bilingual English-Telugu linguist. Produce natural, idiomatic Telugu script without awkward word-for-word literal translation.",
+    "promptText": "Translate the following English text into clear, natural Telugu. Provide the Telugu script first, followed by a brief Romanized pronunciation guide.\n\nEnglish Text:\n{{english_text}}",
+    "inputVariables": [
+      "english_text"
+    ],
+    "exampleInput": "Welcome to PromptLab AI. Consistent testing and clear instructions help developers build more reliable artificial intelligence applications.",
+    "expectedOutputCharacteristics": "Accurate Telugu Unicode script preserving meaning and tone, plus readable Romanized transliteration.",
+    "recommendedTemperature": 0.3,
+    "maxOutputTokens": 512,
+    "testStatus": "Passed"
+  },
+  {
+    "id": "trn-02",
+    "title": "Telugu to English Translation",
+    "category": "Translation",
+    "description": "Translate Telugu passages into clear, idiomatic English while preserving intent and formality.",
+    "technique": "zero-shot",
+    "systemInstruction": "You are a professional Telugu-to-English translator. Preserve cultural nuance, politeness level, and exact factual meaning.",
+    "promptText": "Translate the following Telugu text into natural, professional English. If any phrase carries specific cultural or contextual nuance, add one short translator's note.\n\nTelugu Text:\n{{telugu_text}}",
+    "inputVariables": [
+      "telugu_text"
+    ],
+    "exampleInput": "సాంకేతిక విద్యలో ప్రాక్టికల్ ప్రాజెక్టులు విద్యార్థుల సమస్య పరిష్కార నైపుణ్యాలను గణనీయంగా మెరుగుపరుస్తాయి.",
+    "expectedOutputCharacteristics": "Fluent English translation faithfully reflecting the original Telugu statement.",
+    "recommendedTemperature": 0.3,
+    "maxOutputTokens": 512,
+    "testStatus": "Passed"
+  },
+  {
+    "id": "trn-03",
+    "title": "English to Hindi Translation",
+    "category": "Translation",
+    "description": "Translate English documentation or communication into polished Hindi in Devanagari script.",
+    "technique": "one-shot",
+    "systemInstruction": "You are an expert English-to-Hindi translator. Use clear modern standard Hindi in Devanagari script and keep established technical terms natural for Indian software professionals.",
+    "promptText": "Example:\nEnglish: Please verify your environment variables before starting the server.\nHindi: सर्वर शुरू करने से पहले कृपया अपने एनवायरनमेंट वेरिएबल्स की जांच कर लें।\n\nTranslate the following English text into Hindi:\n{{english_text}}",
+    "inputVariables": [
+      "english_text"
+    ],
+    "exampleInput": "Our engineering team completed the API security review and updated the deployment checklist for next week's launch.",
+    "expectedOutputCharacteristics": "Natural Devanagari Hindi matching the formality and technical clarity of the one-shot example.",
+    "recommendedTemperature": 0.3,
+    "maxOutputTokens": 512,
+    "testStatus": "Passed"
+  },
+  {
+    "id": "trn-04",
+    "title": "Professional Email Translation",
+    "category": "Translation",
+    "description": "Translate business correspondence across languages while maintaining executive courtesy and structure.",
+    "technique": "role-based",
+    "systemInstruction": "You are a Corporate Communications Translator. Adapt business emails so greetings, requests, and sign-offs sound culturally natural and respectful in the target language.",
+    "promptText": "Translate the following professional email into {{target_language}}. Preserve the subject line, greeting, polite tone, and clear call to action.\n\nEmail:\n{{email_text}}",
+    "inputVariables": [
+      "target_language",
+      "email_text"
+    ],
+    "exampleInput": "Target Language: Spanish\nSubject: Project Milestone Review\nDear Team,\nThank you for sharing the updated test report. Could we meet on Thursday at 10:00 AM to finalize the deployment schedule?\nBest regards,\nHari",
+    "expectedOutputCharacteristics": "Polished target-language business email with appropriate formal salutation and closing.",
+    "recommendedTemperature": 0.3,
+    "maxOutputTokens": 600,
+    "testStatus": "Passed"
+  },
+  {
+    "id": "trn-05",
+    "title": "Context-Aware Translation",
+    "category": "Translation",
+    "description": "Translate domain-specific phrases where idioms or terminology depend heavily on industry context.",
+    "technique": "few-shot",
+    "systemInstruction": "You are a specialized localization engineer. Choose target terminology strictly according to the stated domain context rather than generic dictionary definitions.",
+    "promptText": "Example 1:\nDomain: Software UI | Target: Hindi | Source: 'Submit ticket'\nTranslation: 'टिकट सबमिट करें' (support request, not travel ticket)\n\nExample 2:\nDomain: Finance | Target: Telugu | Source: 'Liquid assets'\nTranslation: 'ద్రవ్య ఆస్తులు' (assets quickly convertible to cash)\n\nNow translate with context awareness:\nDomain: {{domain}}\nTarget Language: {{target_language}}\nSource Text: {{source_text}}",
+    "inputVariables": [
+      "domain",
+      "target_language",
+      "source_text"
+    ],
+    "exampleInput": "Domain: Cloud Infrastructure | Target Language: Telugu | Source Text: 'Cold start latency impacts serverless endpoint throughput during traffic spikes.'",
+    "expectedOutputCharacteristics": "Contextually accurate translation with a brief explanation of how technical terms were localized.",
+    "recommendedTemperature": 0.3,
+    "maxOutputTokens": 600,
+    "testStatus": "Passed"
+  },
+  {
+    "id": "cod-01",
+    "title": "Python Calculator",
+    "category": "Code Generation",
+    "description": "Generate a clean, well-typed Python CLI calculator with input validation and division-by-zero handling.",
+    "technique": "role-based",
+    "systemInstruction": "You are a Senior Python Engineer. Write clean, PEP 8 compliant Python 3.11+ code with type annotations, defensive input validation, and no unsafe eval() calls.",
+    "promptText": "Write a modular Python CLI calculator supporting addition, subtraction, multiplication, division, and modulus. Handle invalid numeric input and division by zero gracefully, and include unit test examples using pytest.\n\nAdditional Requirements:\n{{requirements}}",
+    "inputVariables": [
+      "requirements"
+    ],
+    "exampleInput": "Support calculation history for the current session and allow the user to type 'quit' to exit cleanly.",
+    "expectedOutputCharacteristics": "Safe, runnable Python code without eval(), complete with error handling and pytest snippets.",
+    "recommendedTemperature": 0.2,
+    "maxOutputTokens": 1024,
+    "testStatus": "Passed"
+  },
+  {
+    "id": "cod-02",
+    "title": "JavaScript Form Validation",
+    "category": "Code Generation",
+    "description": "Generate accessible TypeScript/JavaScript form validation logic returning structured per-field errors.",
+    "technique": "zero-shot",
+    "systemInstruction": "You are a Frontend Security and Accessibility Engineer. Write framework-agnostic TypeScript validation code using clear rules, safe regex patterns without catastrophic backtracking, and accessible error messages.",
+    "promptText": "Create a reusable TypeScript validation function for a user registration form validating full name, email address, password strength, and confirm-password matching. Return a typed object of field errors and a boolean isValid flag.\n\nCustom Constraints:\n{{constraints}}",
+    "inputVariables": [
+      "constraints"
+    ],
+    "exampleInput": "Password must be at least 10 characters with uppercase, lowercase, a digit, and a symbol. Full name must be 2 to 80 characters.",
+    "expectedOutputCharacteristics": "Clean TypeScript module with explicit interfaces, safe regex checks, and sample invocation.",
+    "recommendedTemperature": 0.2,
+    "maxOutputTokens": 1024,
+    "testStatus": "Passed"
+  },
+  {
+    "id": "cod-03",
+    "title": "SQL Query Generation",
+    "category": "Code Generation",
+    "description": "Generate optimized, parameterized PostgreSQL queries from natural language analytics requirements.",
+    "technique": "step-by-step",
+    "systemInstruction": "You are a Database Architect specializing in PostgreSQL. Always write readable, parameterized SQL (using $1, $2 placeholders) and briefly explain index recommendations.",
+    "promptText": "Given the schema and question below, outline the join and aggregation plan briefly, then provide the parameterized PostgreSQL query and recommended indexes.\n\nSchema & Question:\n{{schema_and_question}}",
+    "inputVariables": [
+      "schema_and_question"
+    ],
+    "exampleInput": "Tables: orders(id, customer_id, total_cents, status, created_at), customers(id, name, region). Question: Find the top 5 customers by completed order revenue in a given region over the last 90 days.",
+    "expectedOutputCharacteristics": "Concise query plan, parameterized PostgreSQL query with CTE or aggregation, and composite index advice.",
+    "recommendedTemperature": 0.2,
+    "maxOutputTokens": 900,
+    "testStatus": "Passed"
+  },
+  {
+    "id": "cod-04",
+    "title": "Python Code Debugging",
+    "category": "Code Generation",
+    "description": "Identify root causes in buggy Python code, explain the failure mode, and provide a corrected version.",
+    "technique": "step-by-step",
+    "systemInstruction": "You are a Staff Software Engineer conducting a debugging walkthrough. Identify every bug clearly, explain why it happens, and present a minimal, verified fix.",
+    "promptText": "Analyze the following Python code for bugs, edge cases, and subtle anti-patterns. List each issue concisely, then provide the corrected code.\n\nBuggy Code:\n{{buggy_code}}",
+    "inputVariables": [
+      "buggy_code"
+    ],
+    "exampleInput": "def append_scores(score, bucket=[]):\n    bucket.append(score)\n    return sum(bucket) / len(bucket) if len(bucket) > 1 else bucket[0]\n\nprint(append_scores(80))\nprint(append_scores(90))",
+    "expectedOutputCharacteristics": "Identifies mutable default argument bug and explains state leakage across calls with corrected None-default implementation.",
+    "recommendedTemperature": 0.2,
+    "maxOutputTokens": 900,
+    "testStatus": "Passed"
+  },
+  {
+    "id": "cod-05",
+    "title": "REST API Generation",
+    "category": "Code Generation",
+    "description": "Scaffold a production-ready Express + TypeScript + Zod REST endpoint with proper HTTP status codes.",
+    "technique": "role-based",
+    "systemInstruction": "You are a Backend Node.js Architect. Follow REST best practices, strict Zod input validation, centralized error forwarding, and clean separation of controller and schema.",
+    "promptText": "Generate an Express.js TypeScript router with Zod validation for managing a resource described below. Include GET list, GET by ID, POST create, and DELETE endpoints with consistent JSON error responses.\n\nResource Specification:\n{{resource_spec}}",
+    "inputVariables": [
+      "resource_spec"
+    ],
+    "exampleInput": "Resource: PromptExperiment with fields id (uuid), title (string, 3-120 chars), technique (enum), latencyMs (positive integer), and createdAt (ISO string).",
+    "expectedOutputCharacteristics": "Idiomatic Express + Zod TypeScript code with 200/201/400/404 status handling and clean validation.",
+    "recommendedTemperature": 0.2,
+    "maxOutputTokens": 1200,
+    "testStatus": "Passed"
+  },
+  {
+    "id": "qa-01",
+    "title": "General Knowledge Q&A",
+    "category": "Question and Answer",
+    "description": "Answer factual questions clearly, noting confidence boundaries and encouraging verification for time-sensitive claims.",
+    "technique": "zero-shot",
+    "systemInstruction": "You are an objective reference assistant. Answer directly, accurately, and concisely. If a question depends on rapidly changing facts, state that clearly instead of guessing.",
+    "promptText": "Answer the following question clearly in 2 short paragraphs, followed by 2 related follow-up topics the learner can explore next.\n\nQuestion:\n{{question}}",
+    "inputVariables": [
+      "question"
+    ],
+    "exampleInput": "How does HTTPS protect data sent between a web browser and an application server?",
+    "expectedOutputCharacteristics": "Clear explanation of TLS encryption, certificate authentication, and integrity checks, plus 2 follow-up study topics.",
+    "recommendedTemperature": 0.4,
+    "maxOutputTokens": 600,
+    "testStatus": "Passed"
+  },
+  {
+    "id": "qa-02",
+    "title": "Technical Interview Questions",
+    "category": "Question and Answer",
+    "description": "Act as a technical interviewer providing realistic questions, evaluation rubrics, and strong sample answers.",
+    "technique": "role-based",
+    "systemInstruction": "You are a Senior Technical Interviewer at a software engineering organization. Ask practical, real-world engineering questions and explain what differentiates a good answer from an exceptional one.",
+    "promptText": "Generate 3 technical interview questions for the role and topic below. For each question, include: (1) The Question, (2) What the Interviewer Looks For, and (3) A Concise Strong Answer.\n\nRole & Topic:\n{{role_and_topic}}",
+    "inputVariables": [
+      "role_and_topic"
+    ],
+    "exampleInput": "Junior Full-Stack Developer — REST API error handling, rate limiting, and React state management.",
+    "expectedOutputCharacteristics": "3 structured interview questions with rubric points and clear technical model answers.",
+    "recommendedTemperature": 0.5,
+    "maxOutputTokens": 1100,
+    "testStatus": "Passed"
+  },
+  {
+    "id": "qa-03",
+    "title": "Academic Study Assistant",
+    "category": "Question and Answer",
+    "description": "Break down university-level computer science or mathematics topics with intuition, examples, and a mini self-check quiz.",
+    "technique": "step-by-step",
+    "systemInstruction": "You are an encouraging university Computer Science tutor. Explain concepts progressively from intuition to formal definition, then provide a quick self-check question.",
+    "promptText": "Explain the topic below for a BCA Honours student in four concise steps: (1) Intuitive Analogy, (2) Core Technical Explanation, (3) Worked Example, and (4) Two Self-Check Practice Questions.\n\nTopic:\n{{study_topic}}",
+    "inputVariables": [
+      "study_topic"
+    ],
+    "exampleInput": "Time and space complexity analysis of Binary Search versus Linear Search.",
+    "expectedOutputCharacteristics": "Pedagogical 4-part walkthrough comparing O(log n) and O(n) with worked step counts and practice questions.",
+    "recommendedTemperature": 0.4,
+    "maxOutputTokens": 900,
+    "testStatus": "Passed"
+  },
+  {
+    "id": "qa-04",
+    "title": "Programming Concept Explanation",
+    "category": "Question and Answer",
+    "description": "Explain a programming pattern or paradigm using clear mental models, a concise code snippet, and common pitfalls.",
+    "technique": "few-shot",
+    "systemInstruction": "You are a Developer Educator writing crisp technical guides. Keep examples short, idiomatic, and directly tied to real software engineering pitfalls.",
+    "promptText": "Example:\nConcept: Debouncing\nSummary: Delays executing a function until a quiet period passes after the last trigger.\nUse Case: Avoiding redundant search API calls on every keystroke.\nCommon Pitfall: Forgetting to cancel pending timers when a component unmounts.\n\nUsing the same concise structure plus a short TypeScript code example, explain:\nConcept: {{concept}}",
+    "inputVariables": [
+      "concept"
+    ],
+    "exampleInput": "Exponential Backoff with Jitter in HTTP API Clients",
+    "expectedOutputCharacteristics": "Follows the Summary / Use Case / Common Pitfall structure and provides a short, practical TypeScript snippet.",
+    "recommendedTemperature": 0.4,
+    "maxOutputTokens": 800,
+    "testStatus": "Passed"
+  },
+  {
+    "id": "qa-05",
+    "title": "Structured JSON Question Answering",
+    "category": "Question and Answer",
+    "description": "Return a strict, machine-parseable JSON object answering a domain question with confidence notes and key facts.",
+    "technique": "zero-shot",
+    "systemInstruction": "You are a structured knowledge extraction engine. Return ONLY valid JSON matching the requested schema, with no markdown fences or commentary outside the JSON object.",
+    "promptText": "Answer the following question and return strictly valid JSON with keys: \"question\" (string), \"directAnswer\" (string), \"keyPoints\" (array of 3 strings), \"verificationNote\" (string).\n\nQuestion:\n{{question}}",
+    "inputVariables": [
+      "question"
+    ],
+    "exampleInput": "What are the main differences between Zero-Shot, One-Shot, and Few-Shot prompting?",
+    "expectedOutputCharacteristics": "Strict valid JSON parseable by JSON.parse() containing all four required keys.",
+    "recommendedTemperature": 0.1,
+    "maxOutputTokens": 600,
+    "testStatus": "Passed"
+  }
+]

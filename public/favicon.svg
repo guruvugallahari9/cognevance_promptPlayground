@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="promptlab-grad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="36" height="36" rx="10" fill="url(#promptlab-grad)" />
+  <path
+    d="M13.5 14.5L8.75 20L13.5 25.5"
+    stroke="#FFFFFF"
+    stroke-width="2.35"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M26.5 14.5L31.25 20L26.5 25.5"
+    stroke="#FFFFFF"
+    stroke-width="2.35"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M20 11.5L21.75 16.75L27 18.5L21.75 20.25L20 25.5L18.25 20.25L13 18.5L18.25 16.75L20 11.5Z"
+    fill="#FFFFFF"
+  />
+  <rect x="17.5" y="28.25" width="5" height="2" rx="1" fill="#E0E7FF" />
+</svg>

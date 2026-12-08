@@ -1,0 +1,129 @@
+{
+  "executedAt": "2026-12-08T04:36:25.775Z",
+  "total": 11,
+  "passed": 11,
+  "failed": 0,
+  "results": [
+    {
+      "id": "TC-01",
+      "status": "Passed",
+      "httpStatus": 200,
+      "executionTimeMs": 887,
+      "model": "gemini-3.5-flash-lite",
+      "fallbackUsed": false,
+      "totalTokens": 75,
+      "jsonValid": null,
+      "actualOutput": "HTTP 200 · model=gemini-3.5-flash-lite · tokens=75 · **Prompt engineering** is the practice of structuring, refining, and optimizing text instructions to guide generative AI models toward producing accur"
+    },
+    {
+      "id": "TC-02",
+      "status": "Passed",
+      "httpStatus": 200,
+      "executionTimeMs": 696,
+      "model": "gemini-3.5-flash-lite",
+      "fallbackUsed": false,
+      "totalTokens": 83,
+      "jsonValid": null,
+      "actualOutput": "HTTP 200 · model=gemini-3.5-flash-lite · tokens=83 · [Client Error] Too many requests."
+    },
+    {
+      "id": "TC-03",
+      "status": "Passed",
+      "httpStatus": 200,
+      "executionTimeMs": 1177,
+      "model": "gemini-3.5-flash-lite",
+      "fallbackUsed": false,
+      "totalTokens": 112,
+      "jsonValid": null,
+      "actualOutput": "HTTP 200 · model=gemini-3.5-flash-lite · tokens=112 · Category: Testing"
+    },
+    {
+      "id": "TC-04",
+      "status": "Passed",
+      "httpStatus": 200,
+      "executionTimeMs": 2404,
+      "model": "gemini-3.5-flash-lite",
+      "fallbackUsed": false,
+      "totalTokens": 506,
+      "jsonValid": null,
+      "actualOutput": "HTTP 200 · model=gemini-3.5-flash-lite · tokens=506 · ### The Question > **\"Imagine we need to implement a distributed rate limiter for a high-traffic public REST API. How would you design this system, wh"
+    },
+    {
+      "id": "TC-05",
+      "status": "Passed",
+      "httpStatus": 200,
+      "executionTimeMs": 1376,
+      "model": "gemini-3.5-flash-lite",
+      "fallbackUsed": false,
+      "totalTokens": 376,
+      "jsonValid": null,
+      "actualOutput": "HTTP 200 · model=gemini-3.5-flash-lite · tokens=376 · ### 1. Key Assumptions * **Uniform distribution:** Each of the 12 prompts contains the exact same number of tokens on average (450 tokens). * **Defini"
+    },
+    {
+      "id": "TC-06",
+      "status": "Passed",
+      "httpStatus": 200,
+      "executionTimeMs": 793,
+      "model": "gemini-3.5-flash-lite",
+      "fallbackUsed": false,
+      "totalTokens": 116,
+      "jsonValid": null,
+      "actualOutput": "HTTP 200 · model=gemini-3.5-flash-lite · tokens=116 · Here is the summary in 3 bullet points: * **JSON Validation:** Express middleware uses Zod to validate incoming JSON payloads. * **Rate Limiting:** Re"
+    },
+    {
+      "id": "TC-07",
+      "status": "Passed",
+      "httpStatus": 200,
+      "executionTimeMs": 1637,
+      "model": "gemini-3.5-flash-lite",
+      "fallbackUsed": false,
+      "totalTokens": 274,
+      "jsonValid": null,
+      "actualOutput": "HTTP 200 · model=gemini-3.5-flash-lite · tokens=274 · Here is the natural Telugu translation for the sentence: **\"Clear prompts produce more reliable AI responses.\"** ### Translation: > **స్పష్టమైన ప్రాంప"
+    },
+    {
+      "id": "TC-08",
+      "status": "Passed",
+      "httpStatus": 200,
+      "executionTimeMs": 2056,
+      "model": "gemini-3.5-flash-lite",
+      "fallbackUsed": false,
+      "totalTokens": 444,
+      "jsonValid": null,
+      "actualOutput": "HTTP 200 · model=gemini-3.5-flash-lite · tokens=444 · Here is a production-ready implementation of `isValidPort`. ### Implementation ```typescript /** * Validates whether a number falls within the valid T"
+    },
+    {
+      "id": "TC-09",
+      "status": "Passed",
+      "httpStatus": 200,
+      "executionTimeMs": 5240,
+      "model": "gemini-3.5-flash-lite",
+      "fallbackUsed": false,
+      "totalTokens": 483,
+      "jsonValid": null,
+      "actualOutput": "HTTP 200 · model=gemini-3.5-flash-lite · tokens=483 · Keeping Large Language Model (LLM) API keys on a backend server—rather than exposing them in frontend JavaScript (React, Vue, vanilla JS, mobile apps,"
+    },
+    {
+      "id": "TC-10",
+      "status": "Passed",
+      "httpStatus": 200,
+      "executionTimeMs": 919,
+      "model": "gemini-3.5-flash-lite",
+      "fallbackUsed": false,
+      "totalTokens": 91,
+      "jsonValid": true,
+      "actualOutput": "HTTP 200 · model=gemini-3.5-flash-lite · tokens=91 · { \"topic\": \"Zod Validation\", \"summary\": \"Zod is a TypeScript-first schema declaration and validation library. It allows developers to define types and"
+    },
+    {
+      "id": "TC-22",
+      "status": "Passed",
+      "httpStatus": 200,
+      "executionTimeMs": 2128,
+      "model": "gemini-3.5-flash-lite",
+      "fallbackUsed": false,
+      "totalTokens": null,
+      "jsonValid": null,
+      "actualOutput": "HTTP 200 · model=gemini-3.5-flash-lite · results=2 (zero-shot:777ms, role-based:1100ms)"
+    }
+  ]
+}

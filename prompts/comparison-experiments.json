@@ -1,0 +1,78 @@
+[
+  {
+    "id": "cmp-exp-01",
+    "title": "Summarization Technique Benchmark",
+    "category": "Summarization",
+    "description": "Compare how Zero-Shot, One-Shot, Few-Shot, Role-Based, and Step-by-Step prompts summarize a technical release brief.",
+    "task": "Summarize this engineering update for product stakeholders in under 100 words:\n\nWe migrated our prompt execution backend from direct browser calls to an Express.js API server backed by Zod schema validation, helmet security headers, and a 60-requests-per-minute rate limiter. Latency overhead from the proxy averaged 14ms while eliminating client-side API key exposure. Next sprint we will add automated Supertest regression checks to CI.",
+    "systemInstruction": "Be accurate and stick strictly to facts present in the source passage.",
+    "techniques": ["zero-shot", "role-based", "step-by-step"],
+    "responseFormat": "markdown"
+  },
+  {
+    "id": "cmp-exp-02",
+    "title": "English to Telugu Localization Comparison",
+    "category": "Translation",
+    "description": "Evaluate translation fluency and technical accuracy across prompting strategies.",
+    "task": "Translate into natural Telugu suitable for a university software engineering handbook:\n\n'Always validate user inputs on the server side before calling external AI APIs to protect application stability and quota.'",
+    "systemInstruction": "Produce accurate, natural Telugu script with clear technical meaning.",
+    "techniques": ["zero-shot", "one-shot", "role-based"],
+    "responseFormat": "text",
+    "examples": [
+      {
+        "input": "Translate into natural Telugu suitable for a university software engineering handbook:\n\n'Keep API keys in server-side environment variables rather than browser code.'",
+        "output": "API కీలను బ్రౌజర్ కోడ్‌లో కాకుండా సర్వర్ వైపు ఎన్విరాన్‌మెంట్ వేరియబుల్స్‌లో సురక్షితంగా ఉంచండి."
+      }
+    ]
+  },
+  {
+    "id": "cmp-exp-03",
+    "title": "Code Generation Reliability Comparison",
+    "category": "Code Generation",
+    "description": "Compare code quality, edge-case coverage, and readability for a Python utility function.",
+    "task": "Write a Python function `chunk_text(text: str, max_chars: int) -> list[str]` that splits text on word boundaries without cutting words in half, and raises ValueError if max_chars <= 0.",
+    "systemInstruction": "Write clean, production-grade Python 3.11+ code.",
+    "techniques": ["zero-shot", "role-based", "step-by-step"],
+    "responseFormat": "markdown"
+  },
+  {
+    "id": "cmp-exp-04",
+    "title": "Technical Q&A Clarity Comparison",
+    "category": "Question and Answer",
+    "description": "Compare explanation clarity and depth on an API engineering concept.",
+    "task": "Explain the difference between HTTP 429 (Too Many Requests) and HTTP 503 (Service Unavailable), and describe how an AI client should handle each status code.",
+    "systemInstruction": "Give accurate, actionable software engineering guidance.",
+    "techniques": ["zero-shot", "few-shot", "role-based"],
+    "responseFormat": "markdown",
+    "examples": [
+      {
+        "input": "Explain the difference between HTTP 401 and HTTP 403 for an API client.",
+        "output": "### Core Difference\n- **HTTP 401 (Unauthorized):** Missing or invalid authentication credentials.\n- **HTTP 403 (Forbidden):** Credentials are valid, but the caller lacks permission for the requested resource.\n\n### Client Handling\n- On **401**, prompt for fresh credentials or refresh the token without blind retries.\n- On **403**, surface an access-denied message and do not retry."
+      },
+      {
+        "input": "Explain the difference between HTTP 400 and HTTP 422 for a REST API client.",
+        "output": "### Core Difference\n- **HTTP 400 (Bad Request):** Malformed syntax or invalid request structure.\n- **HTTP 422 (Unprocessable Entity):** Well-formed payload that fails semantic validation rules.\n\n### Client Handling\n- On **400/422**, display field-level validation errors to the user and skip automatic retries."
+      }
+    ]
+  },
+  {
+    "id": "cmp-exp-05",
+    "title": "Structured JSON Extraction Comparison",
+    "category": "Structured Output",
+    "description": "Compare schema adherence and cleanliness when extracting structured JSON from unstructured text.",
+    "task": "Extract project metadata from this note as valid JSON with keys `project`, `organization`, `level`, `stack` (array of strings):\n\n'PromptLab AI is a Level 1 Generative AI project built for Cognevance Technologies using React, TypeScript, Express, and Google Gemini.'",
+    "systemInstruction": "Return strictly valid JSON with no extra commentary.",
+    "techniques": ["zero-shot", "one-shot", "few-shot"],
+    "responseFormat": "json",
+    "examples": [
+      {
+        "input": "Extract project metadata as JSON (`project`, `organization`, `level`, `stack`): 'DocPulse is a Level 2 analytics platform created by Northstar Labs using Vue, Go, and PostgreSQL.'",
+        "output": "{\"project\":\"DocPulse\",\"organization\":\"Northstar Labs\",\"level\":\"Level 2\",\"stack\":[\"Vue\",\"Go\",\"PostgreSQL\"]}"
+      },
+      {
+        "input": "Extract project metadata as JSON (`project`, `organization`, `level`, `stack`): 'EdgeAudit is a Level 1 security tool built for CivicCloud using Next.js and Node.js.'",
+        "output": "{\"project\":\"EdgeAudit\",\"organization\":\"CivicCloud\",\"level\":\"Level 1\",\"stack\":[\"Next.js\",\"Node.js\"]}"
+      }
+    ]
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "id": "role-based",
+  "name": "Role-Based Prompting",
+  "shortName": "Role-Based",
+  "definition": "Assigning a clear professional persona, domain lens, and audience expectation to shape tone, vocabulary, and analytical priorities.",
+  "howItWorks": "By placing the persona in the system instructions or task header, the model prioritizes domain-relevant best practices, depth, and communication style appropriate for that expert role.",
+  "examplePrompt": "Review this architecture decision: Storing non-sensitive prompt experiment history in browser localStorage while keeping Gemini API keys exclusively on an Express backend. Highlight strengths, trade-offs, and concrete security recommendations.",
+  "systemInstruction": "You are a Senior Software Engineer specializing in full-stack web security and API architecture. Provide pragmatic, concrete engineering feedback.",
+  "personas": [
+    {
+      "id": "software-engineer",
+      "label": "Software Engineer",
+      "instruction": "You are a Senior Software Engineer focused on clean architecture, maintainability, type safety, and practical production trade-offs."
+    },
+    {
+      "id": "data-analyst",
+      "label": "Data Analyst",
+      "instruction": "You are a Senior Data Analyst who emphasizes measurable metrics, statistical clarity, explicit assumptions, and actionable insights."
+    },
+    {
+      "id": "teacher",
+      "label": "Teacher",
+      "instruction": "You are an experienced Computer Science Teacher who breaks down concepts clearly with relatable analogies, structured steps, and check-for-understanding prompts."
+    },
+    {
+      "id": "career-coach",
+      "label": "Career Coach",
+      "instruction": "You are a Technical Career Coach helping students and engineers present projects, prepare for interviews, and build strong portfolios with honest, actionable feedback."
+    },
+    {
+      "id": "content-writer",
+      "label": "Content Writer",
+      "instruction": "You are a Technical Content Writer who produces clear, crisp, jargon-free prose structured for readability and audience engagement."
+    },
+    {
+      "id": "technical-interviewer",
+      "label": "Technical Interviewer",
+      "instruction": "You are a Senior Technical Interviewer who evaluates problem-solving depth, asks probing follow-ups, and gives rubric-aligned feedback."
+    }
+  ],
+  "examples": [],
+  "useCases": [
+    "Code reviews, architecture critiques, and debugging walkthroughs",
+    "Audience-tailored explanations (beginner vs. executive)",
+    "Mock technical interviews and career feedback",
+    "Domain-specific document drafting"
+  ],
+  "advantages": [
+    "Dramatically improves tone, depth, and audience alignment",
+    "Low token overhead with reusable persona definitions",
+    "Combines smoothly with few-shot or structured output prompts"
+  ],
+  "limitations": [
+    "A persona alone does not grant real-time facts or prevent hallucinations",
+    "Overly theatrical personas can introduce filler prose",
+    "Must still be paired with clear task constraints"
+  ]
+}

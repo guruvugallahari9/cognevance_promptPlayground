@@ -1,0 +1,30 @@
+{
+  "id": "one-shot",
+  "name": "One-Shot Prompting",
+  "shortName": "One-Shot",
+  "definition": "Providing a single representative input-output demonstration immediately before asking the model to complete the real task.",
+  "howItWorks": "The single example anchors output structure, vocabulary, and level of detail. The model mirrors the demonstrated mapping when processing the new input.",
+  "examplePrompt": "Convert the following raw bug report into a structured release-note bullet matching the example format:\n\nRaw Bug Report: Fixed an issue where exporting prompt history to CSV failed when prompt titles contained commas.",
+  "systemInstruction": "Follow the exact formatting pattern and brevity shown in the example.",
+  "examples": [
+    {
+      "input": "Resolved an error where dark mode reset back to light mode after refreshing the settings page.",
+      "output": "[UI Fix] Preserved dark theme preference reliably across browser reloads."
+    }
+  ],
+  "useCases": [
+    "Enforcing a consistent single-line or template output format",
+    "Tone-matched translations and release notes",
+    "Light data normalization and extraction tasks"
+  ],
+  "advantages": [
+    "Substantially improves structural consistency with minimal token cost",
+    "Reduces ambiguity compared to prose formatting rules alone",
+    "Easy to test and swap examples quickly"
+  ],
+  "limitations": [
+    "A single example may bias the model toward one specific edge case",
+    "Not sufficient for multi-class classification with nuanced boundaries",
+    "Poorly written examples immediately degrade response quality"
+  ]
+}

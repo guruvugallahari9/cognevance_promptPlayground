@@ -1,0 +1,38 @@
+{
+  "id": "few-shot",
+  "name": "Few-Shot Prompting",
+  "shortName": "Few-Shot",
+  "definition": "Supplying multiple curated input-output pairs (typically 2 to 5 examples) so the model learns patterns, edge cases, and formatting conventions in-context.",
+  "howItWorks": "Multiple demonstrations establish decision boundaries across diverse cases. In-context learning aligns the model to domain conventions without needing model fine-tuning.",
+  "examplePrompt": "Classify the incoming support request into Priority (P1/P2/P3) and Team (Backend/Frontend/Docs):\n\nRequest: 'API requests to /api/generate return HTTP 503 for all users since 09:00 UTC.'",
+  "systemInstruction": "Classify incoming engineering tickets strictly using the taxonomy demonstrated in the examples.",
+  "examples": [
+    {
+      "input": "Typo in the README installation section for Node.js version.",
+      "output": "Priority: P3 | Team: Docs"
+    },
+    {
+      "input": "Sidebar overlaps the prompt output panel on 375px mobile screens.",
+      "output": "Priority: P2 | Team: Frontend"
+    },
+    {
+      "input": "Rate limiter rejects valid authenticated requests with HTTP 500.",
+      "output": "Priority: P1 | Team: Backend"
+    }
+  ],
+  "useCases": [
+    "Multi-class classification and routing",
+    "Domain-specific entity extraction and JSON formatting",
+    "Context-aware technical translation and style transfer"
+  ],
+  "advantages": [
+    "High consistency across nuanced edge cases",
+    "Captures implicit domain rules without fine-tuning",
+    "Provides transparent, inspectable behavior control"
+  ],
+  "limitations": [
+    "Consumes more input tokens per request",
+    "Sensitive to unbalanced or contradictory examples",
+    "Diminishing returns if too many redundant examples are included"
+  ]
+}

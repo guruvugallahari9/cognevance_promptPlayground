@@ -1,0 +1,6 @@
+{
+  "name": "PromptLab AI – Prompt Engineering Playground",
+  "description": "Full-stack prompt engineering workbench by Cognevance Technologies for experimenting with Gemini models, comparing prompting techniques, testing guardrails, and analyzing real execution metrics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
